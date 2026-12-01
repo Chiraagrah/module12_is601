@@ -20,6 +20,8 @@ I learned to use environment variables instead of hard-coded infrastructure sett
 
 Automated tests and CI/CD reduced manual work by checking changes after each push or pull request. The Docker deployment workflow also showed how to build and publish the same image to Docker Hub and use tags for version identification.
 
+The deployed artifact is published in [Docker Hub](https://hub.docker.com/r/choreazam/601_module12), with immutable SHA tags linking container versions to source commits and `latest` retained for the most recent deployment.
+
 ## Future Improvements
 
 Future work could include stronger secret management, database migrations, broader test coverage, and more complete monitoring. The application could also use different Docker configurations for development and production.

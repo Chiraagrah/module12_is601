@@ -110,6 +110,19 @@ docker pull choreazam/601_module12:latest
 
 The compose setup is the recommended way to run the published image because it supplies PostgreSQL.
 
+### Deployment and Authorization Evidence
+
+- **Concrete authorization failure:** `POST /auth/login` rejects invalid credentials with HTTP 401 ("Invalid username or password"). This behavior is covered by `test_json_login_rejects_bad_credentials` in [tests/unit/test_main_routes.py](tests/unit/test_main_routes.py). The route implementation is in [app/main.py](app/main.py).
+- **Tested CI run:** [GitHub Actions run 45266646255](https://github.com/Chiraagrah/module12_is601/actions/runs/45266646255) passed its unit, integration, end-to-end, security, and deploy jobs for commit `ccd61216025dcff285204ca73556c74c736fa8d4`.
+- **Deployed image version:** the successful run published [tag `ccd61216025dcff285204ca73556c74c736fa8d4`](https://hub.docker.com/r/choreazam/601_module12/tags?name=ccd61216025dcff285204ca73556c74c736fa8d4) and updated `latest`. Both point to image digest `sha256:dd8e5880c15dbf7c5a86076b706ed6fc0d1c9861c1229c1538d59f8a2d18adba`.
+
+To run that exact commit image:
+
+```bash
+docker pull choreazam/601_module12:ccd61216025dcff285204ca73556c74c736fa8d4
+docker run --rm -p 8000:8000 choreazam/601_module12:ccd61216025dcff285204ca73556c74c736fa8d4
+```
+
 ## Reflection
 
 Development and deployment experiences, challenges, and lessons learned are documented in [REFLECTION.md](REFLECTION.md).
