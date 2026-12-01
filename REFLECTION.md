@@ -22,6 +22,8 @@ Automated tests and CI/CD reduced manual work by checking changes after each pus
 
 The deployed artifact is published in [Docker Hub](https://hub.docker.com/r/choreazam/601_module12), with immutable SHA tags linking container versions to source commits and `latest` retained for the most recent deployment.
 
+The ownership rule is demonstrated by a two-account update test: account one owns a calculation, while account two sends an update request for that record. The route filters by both the calculation ID and account two's authenticated user ID, so no matching record is found and the route returns 404. The test also confirms the original calculation remains unchanged and that no database commit or refresh occurs.
+
 ## Future Improvements
 
 Future work could include stronger secret management, database migrations, broader test coverage, and more complete monitoring. The application could also use different Docker configurations for development and production.

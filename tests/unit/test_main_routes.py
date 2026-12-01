@@ -208,6 +208,32 @@ def test_update_calculation_invalid_missing_and_found():
     assert calculation.result == 42
 
 
+def test_second_user_cannot_update_first_users_calculation():
+    first_user_id = uuid4()
+    second_user_id = uuid4()
+    calculation = SimpleNamespace(
+        user_id=first_user_id,
+        inputs=[2, 3],
+        result=5,
+    )
+    db = _db(first=None)
+
+    with pytest.raises(HTTPException) as exc_info:
+        main.update_calculation(
+            str(uuid4()),
+            CalculationUpdate(inputs=[100, 200]),
+            SimpleNamespace(id=second_user_id),
+            db,
+        )
+
+    assert exc_info.value.status_code == 404
+    assert calculation.user_id == first_user_id
+    assert calculation.inputs == [2, 3]
+    assert calculation.result == 5
+    db.commit.assert_not_called()
+    db.refresh.assert_not_called()
+
+
 def test_delete_calculation_invalid_missing_and_found():
     current_user = SimpleNamespace(id=uuid4())
     with pytest.raises(HTTPException) as exc_info:
